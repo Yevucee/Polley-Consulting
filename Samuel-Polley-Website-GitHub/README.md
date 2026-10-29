@@ -78,7 +78,7 @@ you only push via Terminal and want higher quality (stay under 100 MB per file).
 
 The site can be published to GitHub Pages at:
 
-**https://yevucee.github.io/Polley-Consulting/**
+**https://polleyconsulting.com**
 
 1. In the repository on GitHub, open **Settings → Pages**
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**

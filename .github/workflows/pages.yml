@@ -43,7 +43,7 @@ jobs:
         run: npm run build:pages
         env:
           GITHUB_PAGES: "true"
-          NEXT_PUBLIC_SITE_URL: https://yevucee.github.io/Polley-Consulting
+          NEXT_PUBLIC_SITE_URL: https://polleyconsulting.com
 
       - name: Add GitHub Pages marker
         run: touch dist/client/.nojekyll

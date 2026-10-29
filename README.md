@@ -2,7 +2,7 @@
 
 Samuel Polley's personal website is in [`Samuel-Polley-Website-GitHub/`](./Samuel-Polley-Website-GitHub/).
 
-**Live site (after GitHub Pages is enabled):** https://yevucee.github.io/Polley-Consulting/
+**Live site:** https://polleyconsulting.com
 
 ```bash
 cd Samuel-Polley-Website-GitHub

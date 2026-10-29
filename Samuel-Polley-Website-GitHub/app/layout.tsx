@@ -3,7 +3,7 @@ import "./globals.css";
 import { brand } from "./siteAssets";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://yevucee.github.io/Polley-Consulting";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://polleyconsulting.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

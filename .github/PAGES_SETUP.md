@@ -11,7 +11,7 @@ The latest built site is on the **`gh-pages`** branch. If GitHub Actions is not 
 
 The site will be published at:
 
-**https://yevucee.github.io/Polley-Consulting/**
+**https://polleyconsulting.com**
 
 ## GitHub Actions (preferred when working)
 

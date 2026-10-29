@@ -1,4 +1,4 @@
-export const assetBase = process.env.GITHUB_PAGES === "true" ? "/Polley-Consulting" : "";
+export const assetBase = "";
 
 export const brand = {
   wordmark: `${assetBase}/brand/polley-consulting-o1.svg`,
