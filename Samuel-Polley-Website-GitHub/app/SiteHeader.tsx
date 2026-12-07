@@ -11,10 +11,10 @@ export type NavLink = { href: string; label: string };
 
 export const homeNavLinks: NavLink[] = [
   { href: "#work", label: "Work" },
-  { href: "#alice", label: "Alice" },
   { href: "/rental", label: "Stay" },
-  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
+  { href: "#about", label: "About" },
+  { href: "#alice", label: "Alice" },
 ];
 
 type SiteHeaderProps = {

@@ -767,8 +767,8 @@ footer a:hover { opacity: 1; text-decoration: underline; }
 @media (max-width: 700px) {
   .siteHeader { padding: 22px 20px; }
   .siteHeader nav { gap: 16px; }
-  .siteHeader nav a:nth-child(2),
-  .siteHeader nav a:nth-child(3) { display: none; }
+  .siteHeader nav a:nth-child(4),
+  .siteHeader nav a:nth-child(5) { display: none; }
   .heroCopy { padding: 0 20px 122px; }
   .hero h1 { font-size: clamp(51px, 16vw, 82px); }
   .heroIntro { margin-top: 26px; }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 import HeroFilm from "./HeroFilm";
 import SiteHeader from "./SiteHeader";
@@ -194,6 +195,7 @@ export default function Home() {
         <p>Investigations. Private briefings. Speaking.</p>
         <div className="contactLinks">
           <a href="https://wa.me/233553685102" target="_blank" rel="noreferrer">Start a private conversation</a>
+          <Link href="/rental">Accra stay · The Signature</Link>
           <a href="https://www.linkedin.com/in/samuelpolley/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </section>
@@ -201,7 +203,8 @@ export default function Home() {
       <footer>
         <BrandLogo brand={brand} reversed href="/" />
         <span>
-          Zurich · Accra · <a href="/rental">Signature stay</a>
+          Zurich · Accra ·{" "}
+          <Link href="/rental">Rental · The Signature, East Legon</Link>
         </span>
         <span>© 2026 Polley Consulting</span>
       </footer>
