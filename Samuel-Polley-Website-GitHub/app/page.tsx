@@ -199,8 +199,10 @@ export default function Home() {
       </section>
 
       <footer>
-        <BrandLogo brand={brand} reversed />
-        <span>Zurich · Accra · Elsewhere</span>
+        <BrandLogo brand={brand} reversed href="/" />
+        <span>
+          Zurich · Accra · <a href="/rental">Signature stay</a>
+        </span>
         <span>© 2026 Polley Consulting</span>
       </footer>
     </main>

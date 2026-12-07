@@ -38,6 +38,34 @@ test("server-renders the finished Samuel Polley website", async () => {
   assert.doesNotMatch(html, /Field note 01|Ground truth|namibiaVisual|Tools I build|AI-assisted|vinext-starter|Your site is taking shape|FieldLens/);
 });
 
+test("server-renders the Accra rental page", async () => {
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `rental-${process.pid}-${Date.now()}`);
+  const { default: worker } = await import(workerUrl.href);
+
+  const response = await worker.fetch(
+    new Request("http://localhost/rental", {
+      headers: { accept: "text/html" },
+    }),
+    {
+      ASSETS: {
+        fetch: async () => new Response("Not found", { status: 404 }),
+      },
+    },
+    {
+      waitUntil() {},
+      passThroughOnException() {},
+    },
+  );
+
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Sleek Studio/);
+  assert.match(html, /The Signature/);
+  assert.match(html, /Book on Airbnb/);
+  assert.match(html, /wa\.me\/233553685102/);
+});
+
 test("keeps the named films and removes starter content", async () => {
   const [page, packageJson, readme] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
