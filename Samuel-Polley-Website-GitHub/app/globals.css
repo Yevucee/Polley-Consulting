@@ -574,15 +574,17 @@ footer a:hover { opacity: 1; text-decoration: underline; }
   margin: 0;
   overflow: hidden;
   background: var(--mist);
+  aspect-ratio: 16 / 10;
 }
 .rentalGalleryGrid figure:first-child {
   grid-column: 1 / -1;
+  aspect-ratio: 21 / 9;
 }
 .rentalGalleryGrid img {
   display: block;
   width: 100%;
-  height: auto;
-  vertical-align: middle;
+  height: 100%;
+  object-fit: cover;
 }
 .rentalAmenities {
   padding: 120px 7vw;
