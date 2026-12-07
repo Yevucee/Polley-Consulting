@@ -1,17 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import BrandLogo from "../BrandLogo";
 import SiteHeader, { type NavLink } from "../SiteHeader";
-import { brand } from "../siteAssets";
+import { brand, siteUrl } from "../siteAssets";
 import { rentalListing } from "../rentalData";
+import { rentalJsonLd } from "./rentalJsonLd";
 
-export const metadata = {
+const contactSummary = `Rental enquiries on WhatsApp: ${rentalListing.whatsapp.map((w) => `${w.display} (${w.label})`).join(" or ")}.`;
+
+export const metadata: Metadata = {
   title: "Sleek Studio · Signature Luxury, Accra",
-  description:
-    "Luxury studio apartment at The Signature, East Legon. Hosted by Samuel Polley. Enquire for short lets and extended stays in Accra.",
+  description: `Luxury studio at The Signature, East Legon, Accra. Hosted by Samuel Polley. ${contactSummary} Book short lets and extended stays.`,
+  alternates: { canonical: "/rental" },
   openGraph: {
+    type: "website",
+    url: "/rental",
     title: "Sleek Studio: Signature Luxury | Accra",
     description:
-      "Sixth-floor studio at The Signature, East Legon — floating queen bed, balcony, pools, gym, and cinema.",
+      "Sixth-floor studio at The Signature, East Legon — floating queen bed, balcony, pools, gym, and cinema. WhatsApp Samuel Polley for availability.",
     images: [{ url: "/rental/01-hero.jpg", alt: rentalListing.photos[0].alt }],
   },
 };
@@ -27,10 +33,15 @@ const rentalNavLinks: NavLink[] = [
 ];
 
 const { capacity, rating, links } = rentalListing;
+const jsonLd = rentalJsonLd();
 
 export default function RentalPage() {
   return (
     <main className="rentalPage" id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="rentalHero">
         <SiteHeader
           brand={brand}
@@ -150,29 +161,65 @@ export default function RentalPage() {
         <p>{rentalListing.space}</p>
       </section>
 
-      <section className="rentalContact contact" id="enquire">
+      <section
+        className="rentalContact contact"
+        id="enquire"
+        aria-labelledby="rental-enquire-heading"
+      >
         <p className="sectionLabel">Enquire & book</p>
-        <h2>
+        <h2 id="rental-enquire-heading">
           Stay at The Signature.
           <br />
-          <em>Hosted by Samuel.</em>
+          <em>Hosted by Samuel Polley.</em>
         </h2>
         <p>
-          For availability, rates, and longer stays, message directly or book on
-          Airbnb. Response rate {rentalListing.host.responseRate}; typically
-          replies {rentalListing.host.responseTime}.
+          For availability, nightly rates, and longer stays at this East Legon
+          studio, message Samuel on WhatsApp or book on Airbnb. Host response
+          rate {rentalListing.host.responseRate}; typically replies{" "}
+          {rentalListing.host.responseTime}.
         </p>
+        <address className="rentalContactAddress">
+          <strong>WhatsApp — rental enquiries</strong>
+          <ul className="rentalWhatsAppList">
+            {rentalListing.whatsapp.map((entry) => (
+              <li key={entry.e164}>
+                <a
+                  href={entry.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WhatsApp Samuel Polley on ${entry.display}, ${entry.label}`}
+                >
+                  {entry.display}
+                </a>
+                <span className="rentalWhatsAppRegion">{entry.label}</span>
+                <span className="rentalWhatsAppE164">{entry.e164}</span>
+              </li>
+            ))}
+          </ul>
+        </address>
         <div className="contactLinks">
-          <a href={links.whatsapp} target="_blank" rel="noreferrer">
-            WhatsApp {links.whatsappLabel}
-          </a>
-          <a href={links.airbnb} target="_blank" rel="noreferrer">
+          {rentalListing.whatsapp.map((entry) => (
+            <a
+              key={entry.href}
+              href={entry.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp {entry.label} · {entry.display}
+            </a>
+          ))}
+          <a href={links.airbnb} target="_blank" rel="noopener noreferrer">
             Book on Airbnb
           </a>
-          <a href={links.linkedin} target="_blank" rel="noreferrer">
+          <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
         </div>
+        <p className="rentalContactPlain" id="rental-contact-summary">
+          {contactSummary} Listing: {rentalListing.title},{" "}
+          {rentalListing.building}, {rentalListing.location}. Website:{" "}
+          {siteUrl}/rental
+        </p>
       </section>
 
       <footer>

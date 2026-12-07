@@ -64,6 +64,10 @@ test("server-renders the Accra rental page", async () => {
   assert.match(html, /The Signature/);
   assert.match(html, /Book on Airbnb/);
   assert.match(html, /wa\.me\/233553685102/);
+  assert.match(html, /wa\.me\/447763713437/);
+  assert.match(html, /\+447763713437/);
+  assert.match(html, /application\/ld\+json/);
+  assert.match(html, /VacationRental/);
 });
 
 test("keeps the named films and removes starter content", async () => {

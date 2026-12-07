@@ -76,8 +76,20 @@ export const rentalListing = {
   ],
   links: {
     airbnb: "https://www.airbnb.com/rooms/1036115109561143964",
-    whatsapp: "https://wa.me/233553685102",
-    whatsappLabel: "+233 55 368 5102",
     linkedin: "https://www.linkedin.com/in/samuelpolley/",
   },
+  whatsapp: [
+    {
+      e164: "+447763713437",
+      display: "+44 7763 713437",
+      label: "UK",
+      href: "https://wa.me/447763713437",
+    },
+    {
+      e164: "+233553685102",
+      display: "+233 55 368 5102",
+      label: "Ghana",
+      href: "https://wa.me/233553685102",
+    },
+  ],
 } as const;

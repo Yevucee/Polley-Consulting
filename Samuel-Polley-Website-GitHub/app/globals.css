@@ -691,6 +691,67 @@ footer a:hover { opacity: 1; text-decoration: underline; }
   color: rgba(19,20,17,.74);
 }
 .rentalContact h2 em { color: var(--sand); font-weight: 400; font-style: italic; }
+.rentalContactAddress {
+  font-style: normal;
+  max-width: 640px;
+  margin: 0 0 40px;
+  color: rgba(242,239,230,.88);
+}
+.rentalContactAddress strong {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+.rentalWhatsAppList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rentalWhatsAppList li {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 8px 20px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid rgba(242,239,230,.22);
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.2;
+  font-family: "Iowan Old Style", "Palatino Linotype", Baskerville, Georgia, serif;
+}
+.rentalWhatsAppList a {
+  color: #f2efe6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rentalWhatsAppList a:hover { color: var(--sand); }
+.rentalWhatsAppRegion {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(242,239,230,.6);
+}
+.rentalWhatsAppE164 {
+  grid-column: 1 / -1;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: .04em;
+  color: rgba(242,239,230,.72);
+}
+.rentalContactPlain {
+  max-width: 720px;
+  margin: 48px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(242,239,230,.18);
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(242,239,230,.68);
+}
 
 @media (max-width: 980px) {
   .opening,

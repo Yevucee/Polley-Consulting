@@ -1,5 +1,8 @@
 export const assetBase = "";
 
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://polleyconsulting.com";
+
 export const brand = {
   wordmark: `${assetBase}/brand/polley-consulting-o1.svg`,
   wordmarkReversed: `${assetBase}/brand/polley-consulting-o1-reversed.svg`,
